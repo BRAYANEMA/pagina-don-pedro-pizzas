@@ -9,7 +9,7 @@ El sitio usa Supabase Auth y Postgres. La página puede publicar la URL y la cla
 3. En **Authentication → Providers**, habilita Email. Para cuentas verificadas, deja activo el correo de confirmación y configura el envío de correo.
 4. En **Authentication → URL Configuration**, agrega el dominio de Netlify del sitio a **Site URL** y **Redirect URLs**.
 5. En **Project Settings → API**, copia el **Project URL** y la clave **anon/public** (o la publishable key). No copies la `service_role`.
-6. Si conectas otro proyecto, reemplaza `CONFIG.supabaseUrl` y `CONFIG.supabaseAnonKey` en `Don Pedro Pizzas.html` con esos valores públicos.
+6. Si conectas otro proyecto, reemplaza `CONFIG.supabaseUrl` y `CONFIG.supabaseAnonKey` en `js/app.js` con esos valores públicos.
 
 ## 2. Activar la cuenta de administrador
 
