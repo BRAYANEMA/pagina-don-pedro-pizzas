@@ -1,0 +1,715 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Don Pedro Pizzas</title>
+<meta name="description" content="Página de prueba de Don Pedro Pizzas. Consulta el menú y contáctanos para hacer tu pedido.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<style>
+/* Layout: sticky header, photo hero, tabbed menu grid, order drawer, account dialog, and floating WhatsApp button. */
+:root{
+  --bg:#F8F6F1; --surface:#FFFFFF; --flour:#EFEBE2; --ink:#1F1A16; --muted:#6A6058; --line:#DDD6CA;
+  --red:#B3261E; --red-text:#B3261E; --basil:#2F5D3A; --wa:#117A43;
+  --font-display:"Young Serif",Georgia,"Times New Roman",serif;
+  --font-body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 10px 30px rgba(40,25,10,.10);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151210; --surface:#201B18; --flour:#1B1613; --ink:#F3EEE6; --muted:#B8ADA1; --line:#3A322C;
+  --red:#C8372D; --red-text:#F2796D; --basil:#8CC59A; --wa:#17924F;
+  --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#151210; --surface:#201B18; --flour:#1B1613; --ink:#F3EEE6; --muted:#B8ADA1; --line:#3A322C;
+  --red:#C8372D; --red-text:#F2796D; --basil:#8CC59A; --wa:#17924F;
+  --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red-text);outline-offset:2px}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{scroll-margin-top:76px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--red-text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;padding:.8rem 1.35rem;font-weight:700;cursor:pointer;text-decoration:none;background:var(--red);color:#fff;line-height:1.2;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.wa{background:var(--wa)}
+.btn.small{padding:.55rem 1rem;font-size:.92rem}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1rem;min-height:68px}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;min-width:0}
+.brand svg{width:48px;height:48px;flex:none;filter:drop-shadow(0 3px 4px rgba(40,25,10,.16))}
+.brand b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.3rem;line-height:1}
+.brand small{display:block;font-size:.66rem;letter-spacing:.32em;font-weight:700;color:var(--red-text);margin-top:3px}
+nav{margin-left:auto;display:flex;gap:1.4rem}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:.5rem;border:0;border-radius:999px;padding:.6rem 1.05rem;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.cartbtn .n{display:inline-grid;place-items:center;min-width:1.4rem;height:1.4rem;padding:0 .3rem;border-radius:999px;background:var(--red);color:#fff;font-size:.8rem}
+.account-actions{display:flex;align-items:center;gap:.55rem}
+.accountbtn{border:1px solid var(--line);border-radius:999px;padding:.55rem .9rem;background:var(--surface);font-weight:700;cursor:pointer}
+@media (max-width:760px){nav{display:none}.cartbtn{margin-left:auto}}
+
+/* hero */
+.hero{padding-block:clamp(28px,6vw,72px) clamp(28px,5vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);margin:.7rem 0 1rem}
+.hero h1 em{font-style:normal;color:var(--red-text)}
+.hero p.lead{font-size:1.12rem;color:var(--muted);max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.hero .art{justify-self:center;width:100%;max-width:460px;min-width:0;aspect-ratio:1/1;border-radius:48% 48% 22px 22px;overflow:hidden;box-shadow:0 20px 46px rgba(60,30,10,.2);background:var(--flour)}
+.hero .art img{width:100%;height:100%;display:block;object-fit:cover}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .art{max-width:340px;order:-1}}
+
+.facts{background:var(--flour);border-block:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem 2rem;padding-block:1.4rem}
+.facts div{min-width:0}
+.facts b{display:block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red-text)}
+.facts span{font-weight:600}
+
+/* menu */
+.menu{padding-block:clamp(40px,7vw,88px)}
+.head{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.6rem;max-width:60ch}
+.head h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+.head p{color:var(--muted)}
+.tabs{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem;margin-bottom:1.4rem;scrollbar-width:thin}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.55rem 1.1rem;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem;display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.card .pic{display:grid;place-items:center;background:var(--flour);border-radius:10px;padding:0;aspect-ratio:16/10;overflow:hidden}
+.card .pic img{width:100%;height:100%;display:block;object-fit:cover}
+.card h3{font-size:1.25rem}
+.card p.d{color:var(--muted);font-size:.93rem;flex:1}
+.sizes{display:flex;gap:.35rem;flex-wrap:wrap}
+.sizes label{flex:1;min-width:0}
+.sizes input{position:absolute;opacity:0;pointer-events:none}
+.sizes span{display:block;text-align:center;border:1px solid var(--line);border-radius:8px;padding:.35rem .2rem;font-size:.82rem;font-weight:600;cursor:pointer;line-height:1.2}
+.sizes span small{display:block;font-weight:400;color:var(--muted);font-size:.7rem}
+.sizes input:checked + span{border-color:var(--red-text);box-shadow:inset 0 0 0 1px var(--red-text);color:var(--red-text)}
+.sizes input:focus-visible + span{outline:3px solid var(--red-text);outline-offset:2px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.price{font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+
+/* about */
+.about{background:var(--flour);border-block:1px solid var(--line);padding-block:clamp(40px,7vw,88px)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.about h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:.6rem 0 1rem}
+.about p+p{margin-top:1rem}
+.about p{color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.steps .num{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--font-display)}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:.93rem}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}}
+
+/* contact */
+.contact{padding-block:clamp(40px,7vw,88px)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+.contact dl{display:grid;gap:1.1rem;margin:1.2rem 0 0}
+.contact dt{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red-text);font-weight:700}
+.contact dd{margin:.15rem 0 0;font-weight:600;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.contact .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem;display:grid;gap:.9rem;align-content:start}
+.field{display:grid;gap:.3rem}
+.field label{font-size:.85rem;font-weight:600}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:.65rem .8rem}
+.field textarea{min-height:90px;resize:vertical}
+.link{background:none;border:0;padding:0;color:var(--red-text);font-weight:700;cursor:pointer;text-decoration:underline}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:var(--bg);padding-block:2rem calc(2rem + 64px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between}
+footer .brand b{color:var(--bg)}
+footer .brand small{color:#F2A29A}
+footer p{font-size:.88rem;opacity:.8}
+footer .test-notice{width:100%;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.2);font-weight:700;color:#F2A29A}
+
+/* drawer */
+.veil{position:fixed;inset:0;background:rgba(10,6,4,.55);z-index:70}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:80;display:flex;flex-direction:column;box-shadow:var(--shadow);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:1rem max(16px,env(safe-area-inset-right,0px)) 1rem 1.2rem;border-bottom:1px solid var(--line)}
+.drawer header h2{font-size:1.5rem}
+.x{border:0;background:var(--flour);border-radius:50%;width:2.3rem;height:2.3rem;cursor:pointer;font-size:1.1rem}
+.drawer .body{flex:1;overflow-y:auto;padding:1rem max(16px,env(safe-area-inset-right,0px)) 1rem 1.2rem;display:grid;gap:1.2rem;align-content:start}
+.lines{display:grid;gap:.7rem}
+.line{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;border-bottom:1px solid var(--line);padding-bottom:.7rem}
+.line b{font-weight:600}
+.line small{color:var(--muted);display:block}
+.qty{display:inline-flex;align-items:center;gap:.5rem;margin-top:.3rem}
+.qty button{width:1.9rem;height:1.9rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700}
+.qty span{min-width:1.2rem;text-align:center;font-variant-numeric:tabular-nums}
+.line .lp{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.empty{color:var(--muted);text-align:center;padding:2rem 0}
+.sum{display:grid;gap:.35rem;font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font-weight:700;font-size:1.2rem;border-top:1px solid var(--line);padding-top:.5rem;margin-top:.2rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:.55rem;font-weight:600;cursor:pointer}
+.seg input:checked + span{border-color:var(--red-text);box-shadow:inset 0 0 0 1px var(--red-text);color:var(--red-text)}
+.seg input:focus-visible + span{outline:3px solid var(--red-text);outline-offset:2px}
+.err{color:var(--red-text);font-size:.9rem;font-weight:600;min-height:1.2em}
+.drawer footer{background:var(--bg);color:var(--ink);padding:1rem max(16px,env(safe-area-inset-right,0px)) 1rem 1.2rem;border-top:1px solid var(--line)}
+.drawer footer .btn{width:100%}
+.note{font-size:.82rem;color:var(--muted)}
+
+/* floating whatsapp + toast */
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:var(--shadow);text-decoration:none}
+.fab svg{width:30px;height:30px;fill:#fff}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1.1rem;border-radius:999px;font-weight:600;z-index:90;max-width:calc(100% - 32px)}
+dialog.account-dialog{width:min(620px,calc(100% - 24px));max-height:min(88vh,900px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:var(--shadow)}
+dialog.account-dialog::backdrop{background:rgba(10,6,4,.65)}
+.account-dialog>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.account-content{padding:1.2rem;display:grid;gap:1rem}
+.account-form{display:grid;gap:.8rem}
+.account-form h3{font-size:1.35rem}
+.account-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.account-orders{display:grid;gap:.8rem}
+.order-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.45rem}
+.order-card header{display:flex;justify-content:space-between;gap:.8rem;align-items:center}
+.order-card small,.account-muted{color:var(--muted)}
+.order-card select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:.35rem}
+.notice{min-height:1.3em;color:var(--red-text);font-size:.92rem;font-weight:600}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="31" fill="#2F5D3A"/>
+    <circle cx="32" cy="32" r="27.5" fill="none" stroke="#D8B66A" stroke-width="1.5"/>
+    <path d="M18 22h7c8 0 12 4 12 10s-4 10-12 10h-7zm5 5v10h2c5 0 7-1 7-5s-2-5-7-5z" fill="#FBF3E4" fill-rule="evenodd"/>
+    <path d="M35 42V22h8c6 0 9 3 9 8s-3 8-9 8h-3v4zm5-9h3c3 0 4-1 4-3s-1-3-4-3h-3z" fill="#FBF3E4" fill-rule="evenodd"/>
+    <path d="M27 48h10" stroke="#D8B66A" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="21" cy="17" r="1.4" fill="#D8B66A"/>
+    <circle cx="43" cy="17" r="1.4" fill="#D8B66A"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Don Pedro Pizzas, inicio">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span><b>Don Pedro</b><small>PIZZAS</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#menu">Menú</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#pedir">Cómo pedir</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="account-actions">
+      <button class="accountbtn" id="accountButton" type="button">Iniciar sesión</button>
+      <button class="cartbtn" id="openCart" type="button" aria-haspopup="dialog">Mi pedido <span class="n" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Pizzería artesanal</span>
+      <h1>La pizza de <em>Don Pedro</em>, caliente y a tu mesa.</h1>
+      <p class="lead">Masa hecha todos los días, salsa de tomate con su punto justo y queso que se estira. Pide en tamaño personal, mediana o familiar, para recoger en el local o con domicilio.</p>
+      <div class="cta">
+        <a class="btn" href="#menu">Ver el menú</a>
+        <a class="btn wa" id="heroWa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
+    </div>
+    <div class="art" id="heroPizza">
+      <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&amp;fit=crop&amp;w=1100&amp;q=88" alt="Pizza artesanal recién horneada con queso e ingredientes frescos" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <div><b>Horario</b><span id="fHours"></span></div>
+    <div><b>Domicilio</b><span id="fDelivery"></span></div>
+    <div><b>Pago</b><span>Efectivo, transferencia o datáfono</span></div>
+  </div>
+</div>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Nuestra carta</span>
+      <h2>Elige, agrega y envía tu pedido</h2>
+      <p>Las pizzas se hacen en tres tamaños. Los precios están en pesos colombianos.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Categorías del menú" id="tabs"></div>
+    <div class="grid" id="grid" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Nosotros</span>
+      <h2>Una pizzería de barrio con receta propia</h2>
+      <p>Don Pedro Pizzas nació de una idea sencilla: hacer la pizza que uno quiere comer un viernes por la noche. Amasamos a diario, cocinamos al momento y armamos cada pizza con ingredientes frescos.</p>
+      <p>Cada pedido sale del horno directo a tu caja. Si prefieres algo distinto a la carta, escríbenos por WhatsApp y lo armamos a tu gusto.</p>
+    </div>
+    <ol class="steps" id="pedir">
+      <li><span class="num">1</span><div><b>Elige tu pizza</b><span>Escoge el tamaño en cada tarjeta y agrégala a tu pedido.</span></div></li>
+      <li><span class="num">2</span><div><b>Guarda y confirma</b><span>El pedido queda en tu historial y puedes enviarlo a nuestro WhatsApp ya armado.</span></div></li>
+      <li><span class="num">3</span><div><b>Recibe o recoge</b><span>Te avisamos el tiempo de entrega y pagas como prefieras.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Contacto</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.8rem);margin-top:.6rem">Escríbenos o visítanos</h2>
+      <dl>
+        <div><dt>WhatsApp y teléfono</dt><dd><span id="cPhone"></span><button class="link" type="button" id="copyPhone">Copiar</button></dd></div>
+        <div><dt>Dirección</dt><dd><span id="cAddress"></span><a class="link" id="mapLink" href="#" target="_blank" rel="noopener">Ver en el mapa</a></dd></div>
+        <div><dt>Horario</dt><dd id="cHours"></dd></div>
+      </dl>
+    </div>
+    <form class="box" id="contactForm" novalidate>
+      <h3 style="font-size:1.35rem">Mándanos un mensaje</h3>
+      <div class="field"><label for="cfName">Tu nombre</label><input id="cfName" autocomplete="name"></div>
+      <div class="field"><label for="cfMsg">Mensaje</label><textarea id="cfMsg" placeholder="Quiero una pizza para 10 personas el sábado..."></textarea></div>
+      <p class="err" id="cfErr" role="alert"></p>
+      <a class="btn wa" id="cfSend" href="#" target="_blank" rel="noopener">Abrir WhatsApp con mi mensaje</a>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Don Pedro</b><small>PIZZAS</small></span></a>
+    <p id="fAddr"></p>
+    <p>© 2026 Don Pedro Pizzas. Todos los derechos reservados.</p>
+    <p class="test-notice">Aviso: esta es una página de prueba.</p>
+  </div>
+</footer>
+
+<a class="fab" id="fabWa" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11 19.800L3 29l6.400-1.700A13 13 0 1 0 16 3z" fill="#fff"/><path d="M12 10c-1 0-2 1-2 2.500 0 4 4.500 8.500 8.500 8.500 1.500 0 2.500-1 2.500-2l-3-1.500-1.500 1.200c-1.800-.8-3.300-2.300-4.200-4.200L13.500 13 12 10z" fill="#117A43"/></svg>
+</a>
+
+<div class="veil" id="veil" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <header><h2 id="drawerTitle">Mi pedido</h2><button class="x" id="closeCart" type="button" aria-label="Cerrar">✕</button></header>
+  <div class="body">
+    <div class="lines" id="lines"></div>
+    <div id="checkout">
+      <div class="seg" role="radiogroup" aria-label="Tipo de entrega">
+        <label><input type="radio" name="mode" value="domicilio" checked><span>Domicilio</span></label>
+        <label><input type="radio" name="mode" value="local"><span>Recoger en local</span></label>
+      </div>
+      <div class="field" style="margin-top:.8rem"><label for="oName">Nombre</label><input id="oName" autocomplete="name"></div>
+      <div class="field" style="margin-top:.8rem"><label for="oPhone">Celular de contacto</label><input id="oPhone" type="tel" autocomplete="tel"></div>
+      <div class="field" style="margin-top:.8rem" id="addrField"><label for="oAddr">Dirección de entrega</label><input id="oAddr" autocomplete="street-address" placeholder="Calle, número, barrio"></div>
+      <div class="field" style="margin-top:.8rem"><label for="oPay">Forma de pago</label>
+        <select id="oPay"><option>Efectivo</option><option>Transferencia</option><option>Datáfono</option></select></div>
+      <div class="field" style="margin-top:.8rem"><label for="oNote">Notas (opcional)</label><textarea id="oNote" style="min-height:64px" placeholder="Sin cebolla, timbre dañado..."></textarea></div>
+      <div class="sum" style="margin-top:1rem" id="sum"></div>
+    </div>
+  </div>
+  <footer>
+    <p class="err" id="orderErr" role="alert"></p>
+    <a class="btn wa" id="sendOrder" href="#" target="_blank" rel="noopener">Guardar y enviar por WhatsApp</a>
+    <p class="note" style="margin-top:.5rem">El pedido se guardará en tu cuenta y luego podrás enviarlo por WhatsApp.</p>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog class="account-dialog" id="accountDialog" aria-labelledby="accountTitle">
+  <header><h2 id="accountTitle">Tu cuenta</h2><button class="x" id="closeAccount" type="button" aria-label="Cerrar">✕</button></header>
+  <div class="account-content">
+    <form class="account-form" id="authForm">
+      <h3 id="authHeading">Iniciar sesión</h3>
+      <div class="field" id="signupNameField" hidden><label for="signupName">Nombre completo</label><input id="signupName" autocomplete="name"></div>
+      <div class="field" id="signupPhoneField" hidden><label for="signupPhone">Celular</label><input id="signupPhone" type="tel" autocomplete="tel"></div>
+      <div class="field" id="signupAddressField" hidden><label for="signupAddress">Dirección</label><input id="signupAddress" autocomplete="street-address"></div>
+      <div class="field"><label for="authEmail">Correo electrónico</label><input id="authEmail" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="authPassword">Contraseña</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required></div>
+      <p class="notice" id="authNotice" role="status"></p>
+      <div class="account-row"><button class="btn" id="authSubmit" type="submit">Iniciar sesión</button><button class="link" id="authModeToggle" type="button">Crear cuenta</button></div>
+    </form>
+    <section id="profilePanel" hidden>
+      <form class="account-form" id="profileForm">
+        <h3 id="profileHeading">Mis datos</h3>
+        <p class="account-muted" id="accountEmail"></p>
+        <div class="field"><label for="profileName">Nombre completo</label><input id="profileName" autocomplete="name" required></div>
+        <div class="field"><label for="profilePhone">Celular</label><input id="profilePhone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="profileAddress">Dirección habitual</label><input id="profileAddress" autocomplete="street-address"></div>
+        <p class="notice" id="profileNotice" role="status"></p>
+        <div class="account-row"><button class="btn small" type="submit">Guardar mis datos</button><button class="accountbtn" id="signOut" type="button">Cerrar sesión</button></div>
+      </form>
+      <form class="account-form" id="passwordForm">
+        <h3>Contraseña</h3>
+        <div class="field"><label for="newPassword">Nueva contraseña</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div class="field"><label for="confirmPassword">Confirmar contraseña</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+        <p class="notice" id="passwordNotice" role="status"></p>
+        <div><button class="accountbtn" type="submit">Guardar contraseña</button></div>
+      </form>
+      <div><h3 id="ordersHeading">Mis pedidos</h3><div class="account-orders" id="accountOrders"></div></div>
+    </section>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== Datos del negocio: edita aquí ===== */
+const CONFIG = {
+  supabaseUrl: "https://ngsqucbzvuxskurwjksw.supabase.co",
+  supabaseAnonKey: "sb_publishable_p9UZIkFRcxWeOKGAMMW8Wg_pPwaf48q",
+  phone: "573001234567",            // WhatsApp ficticio con código de país, sin + ni espacios
+  phoneDisplay: "300 123 4567",
+  address: "Calle 123 #45-67, Barrio Ejemplo",
+  city: "Ciudad Ejemplo, Departamento Ejemplo, Colombia",
+  hours: "Todos los días, 12:00 m a 10:00 p. m.",
+  delivery: 4000
+};
+
+const SIZES = [
+  {k:"Personal", d:"25 cm · 4 porc."},
+  {k:"Mediana",  d:"32 cm · 8 porc."},
+  {k:"Familiar", d:"40 cm · 10 porc."}
+];
+const CATS = ["Clásicas","Especiales","Vegetarianas","Bebidas","Adicionales"];
+const MENU = [
+  {id:"margarita",c:0,n:"Margarita",d:"Salsa de tomate, mozzarella y albahaca fresca.",t:["tomato","basil"],image:"photo-1571407970349-bc81e7e96d47",p:[18000,32000,46000]},
+  {id:"pepperoni",c:0,n:"Pepperoni",d:"Mozzarella y abundante pepperoni crocante en los bordes.",t:["pep"],image:"photo-1513104890138-7c749659a591",p:[20000,35000,50000]},
+  {id:"hawaiana",c:0,n:"Hawaiana",d:"Jamón, piña dulce y mozzarella.",t:["ham","pine"],image:"photo-1604382354936-07c5d9983bd3",p:[21000,36000,52000]},
+  {id:"jamonqueso",c:0,n:"Jamón y queso",d:"La favorita de los niños: jamón de cerdo y doble queso.",t:["ham"],image:"photo-1579751626657-72bc17010498",p:[19000,33000,48000]},
+  {id:"napolitana",c:0,n:"Napolitana",d:"Tomate en rodajas, ajo, orégano y aceitunas.",t:["tomato","olive"],image:"photo-1571407970349-bc81e7e96d47",p:[20000,34000,49000]},
+  {id:"donpedro",c:1,n:"Don Pedro",d:"La de la casa: carne molida, pollo, tocineta, maíz tierno y pimentón.",t:["bacon","chicken","corn","pepper"],image:"photo-1513104890138-7c749659a591",p:[26000,44000,64000]},
+  {id:"carnes",c:1,n:"Carnes",d:"Pepperoni, jamón, salchichón y tocineta.",t:["pep","ham","bacon"],image:"photo-1604382354936-07c5d9983bd3",p:[25000,42000,62000]},
+  {id:"pollochamp",c:1,n:"Pollo y champiñones",d:"Pollo desmechado, champiñones salteados y mozzarella.",t:["chicken","mush"],image:"photo-1579751626657-72bc17010498",p:[23000,39000,56000]},
+  {id:"bbq",c:1,n:"BBQ pollo",d:"Salsa BBQ ahumada, pollo, tocineta y cebolla.",t:["chicken","bacon","pepper"],image:"photo-1513104890138-7c749659a591",p:[24000,40000,58000]},
+  {id:"cuatroq",c:1,n:"Cuatro quesos",d:"Mozzarella, parmesano, queso azul y queso crema.",t:["cheese"],image:"photo-1571407970349-bc81e7e96d47",p:[24000,40000,58000]},
+  {id:"vegetariana",c:2,n:"Vegetariana",d:"Pimentón, champiñones, maíz, aceitunas y tomate.",t:["pepper","mush","corn","olive"],image:"photo-1604382354936-07c5d9983bd3",p:[21000,36000,52000]},
+  {id:"caprese",c:2,n:"Caprese",d:"Tomate fresco, mozzarella y hojas de albahaca.",t:["tomato","basil"],image:"photo-1579751626657-72bc17010498",p:[22000,37000,54000]},
+  {id:"champi",c:2,n:"Champiñones",d:"Champiñones frescos, ajo y mozzarella.",t:["mush"],image:"photo-1571407970349-bc81e7e96d47",p:[21000,36000,52000]},
+  {id:"gas400",c:3,n:"Gaseosa 400 ml",d:"Cola, naranja o limón. Dinos el sabor en las notas.",icon:"drink",p:4500},
+  {id:"gas15",c:3,n:"Gaseosa 1,5 L",d:"Para compartir. Dinos el sabor en las notas.",icon:"drink",p:9000},
+  {id:"jugo",c:3,n:"Jugo natural",d:"Mora, lulo o maracuyá, en agua o en leche.",icon:"drink",p:6500},
+  {id:"limonada",c:3,n:"Limonada natural",d:"Limón recién exprimido con hielo.",icon:"drink",p:6000},
+  {id:"agua",c:3,n:"Agua",d:"Botella de 600 ml.",icon:"drink",p:3500},
+  {id:"panajo",c:4,n:"Pan de ajo",d:"Cuatro porciones con mantequilla de ajo y queso gratinado.",icon:"bread",p:9000},
+  {id:"palitos",c:4,n:"Palitos de queso",d:"Ocho palitos de masa rellenos de queso, con salsa.",icon:"bread",p:12000},
+  {id:"extraq",c:4,n:"Queso extra",d:"Porción adicional de mozzarella para tu pizza.",icon:"bread",p:5000},
+  {id:"salsa",c:4,n:"Salsa de ajo",d:"Vasito de 60 ml.",icon:"bread",p:2000}
+];
+
+/* ===== Utilidades ===== */
+const $ = (s,r=document)=>r.querySelector(s);
+const cop = n => new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n);
+const waBase = "https://wa.me/"+CONFIG.phone;
+const waLink = txt => waBase+"?text="+encodeURIComponent(txt);
+const supabaseConfigured = window.supabase && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(CONFIG.supabaseUrl) && CONFIG.supabaseAnonKey.length>20 && !CONFIG.supabaseAnonKey.startsWith("TU_");
+const db = supabaseConfigured ? window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey) : null;
+let currentUser=null,currentProfile=null,isSignUp=false;
+const ORDER_STATUSES={recibido:"Recibido",en_preparacion:"En preparación",en_camino:"En camino",listo:"Listo para recoger",entregado:"Entregado",cancelado:"Cancelado"};
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+function iconSVG(kind){
+  if(kind==="drink") return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M36 30 h48 l-6 70 a6 6 0 0 1 -6 5 h-24 a6 6 0 0 1 -6 -5 z" fill="#E7B84A" opacity=".9"/><path d="M38 44 h44" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><path d="M70 30 L80 8" stroke="#B3261E" stroke-width="5" stroke-linecap="round"/></svg>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="40" width="92" height="40" rx="20" fill="#D49A4B"/><path d="M34 40 v40 M54 40 v40 M74 40 v40 M94 40 v40" stroke="#8A4B1E" stroke-opacity=".35" stroke-width="3"/><circle cx="60" cy="60" r="5" fill="#3F7D3A"/></svg>`;
+}
+
+/* ===== Menú ===== */
+const sel = {};   // tamaño elegido por producto
+let cat = 0;
+function priceOf(it,s){return Array.isArray(it.p)?it.p[s]:it.p}
+function renderTabs(){
+  $("#tabs").innerHTML = CATS.map((c,i)=>`<button role="tab" type="button" data-cat="${i}" aria-selected="${i===cat}">${c}</button>`).join("");
+}
+function renderGrid(){
+  $("#grid").innerHTML = MENU.filter(m=>m.c===cat).map((m,idx)=>{
+    const isPizza=Array.isArray(m.p); const s=sel[m.id]??0;
+    const sizes=isPizza?`<div class="sizes" role="radiogroup" aria-label="Tamaño de ${m.n}">${SIZES.map((z,i)=>`<label><input type="radio" name="sz-${m.id}" value="${i}" data-id="${m.id}" ${i===s?"checked":""}><span>${z.k}<small>${z.d}</small></span></label>`).join("")}</div>`:"";
+    const pic=isPizza?`<img src="https://images.unsplash.com/${m.image}?auto=format&amp;fit=crop&amp;w=720&amp;q=82" alt="${m.n} recién preparada" loading="lazy" decoding="async">`:iconSVG(m.icon);
+    return `<article class="card"><div class="pic">${pic}</div><h3>${m.n}</h3><p class="d">${m.d}</p>${sizes}<div class="buy"><span class="price" id="pr-${m.id}">${cop(priceOf(m,s))}</span><button class="btn small" type="button" data-add="${m.id}">Agregar</button></div></article>`;
+  }).join("");
+}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;cat=+b.dataset.cat;renderTabs();renderGrid()});
+$("#grid").addEventListener("change",e=>{
+  const i=e.target.closest("input[data-id]");if(!i)return;
+  const it=MENU.find(m=>m.id===i.dataset.id);sel[it.id]=+i.value;
+  $("#pr-"+it.id).textContent=cop(priceOf(it,sel[it.id]));
+});
+$("#grid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-add]");if(!b)return;
+  const it=MENU.find(m=>m.id===b.dataset.add);
+  const s=Array.isArray(it.p)?(sel[it.id]??0):-1;
+  addToCart(it.id,s);
+  toast(it.n+(s>=0?" ("+SIZES[s].k+")":"")+" agregado");
+});
+
+/* ===== Carrito ===== */
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("dpp-cart")||"[]").filter(l=>MENU.some(m=>m.id===l.id))}catch(_){cart=[]}
+const save=()=>{try{localStorage.setItem("dpp-cart",JSON.stringify(cart))}catch(_){}};
+function addToCart(id,s){
+  const l=cart.find(x=>x.id===id&&x.s===s);
+  if(l)l.q++;else cart.push({id,s,q:1});
+  save();renderCart();
+}
+const lineInfo=l=>{const it=MENU.find(m=>m.id===l.id);return{it,name:it.n+(l.s>=0?" ("+SIZES[l.s].k+")":""),unit:priceOf(it,l.s>=0?l.s:0)}};
+function totals(){
+  const sub=cart.reduce((a,l)=>a+lineInfo(l).unit*l.q,0);
+  const mode=document.querySelector('input[name="mode"]:checked').value;
+  const fee=(mode==="domicilio"&&sub>0)?CONFIG.delivery:0;
+  return{sub,fee,total:sub+fee,mode};
+}
+function renderCart(){
+  const count=cart.reduce((a,l)=>a+l.q,0);
+  $("#cartCount").textContent=count;
+  $("#lines").innerHTML = cart.length?cart.map((l,i)=>{const f=lineInfo(l);return `<div class="line"><div><b>${f.name}</b><small>${cop(f.unit)} c/u</small><div class="qty"><button type="button" data-q="-1" data-i="${i}" aria-label="Quitar una unidad de ${f.name}">−</button><span>${l.q}</span><button type="button" data-q="1" data-i="${i}" aria-label="Agregar una unidad de ${f.name}">+</button></div></div><div class="lp">${cop(f.unit*l.q)}</div></div>`}).join(""):`<p class="empty">Tu pedido está vacío. Elige una pizza del menú.</p>`;
+  $("#checkout").hidden=!cart.length;
+  const t=totals();
+  $("#sum").innerHTML=`<div><span>Subtotal</span><span>${cop(t.sub)}</span></div><div><span>Domicilio</span><span>${t.mode==="domicilio"?cop(t.fee):"No aplica"}</span></div><div class="tot"><span>Total</span><span>${cop(t.total)}</span></div>`;
+  $("#addrField").hidden=t.mode!=="domicilio";
+  $("#sendOrder").href=waLink(orderText());
+}
+$("#lines").addEventListener("click",e=>{
+  const b=e.target.closest("[data-q]");if(!b)return;
+  const l=cart[+b.dataset.i];l.q+=+b.dataset.q;
+  if(l.q<=0)cart.splice(+b.dataset.i,1);
+  save();renderCart();
+});
+function orderText(){
+  const t=totals();
+  const rows=cart.map(l=>{const f=lineInfo(l);return `• ${l.q} x ${f.name} - ${cop(f.unit*l.q)}`}).join("\n");
+  let m=`*Nuevo pedido - Don Pedro Pizzas*\n\n${rows}\n\nSubtotal: ${cop(t.sub)}\n`;
+  m+=t.mode==="domicilio"?`Domicilio: ${cop(t.fee)}\n`:`Recoge en el local\n`;
+  m+=`*Total: ${cop(t.total)}*\n\nNombre: ${$("#oName").value.trim()}\nCelular: ${$("#oPhone").value.trim()}\n`;
+  if(t.mode==="domicilio")m+=`Dirección: ${$("#oAddr").value.trim()}\n`;
+  m+=`Pago: ${$("#oPay").value}`;
+  const n=$("#oNote").value.trim();if(n)m+=`\nNotas: ${n}`;
+  return m;
+}
+["input","change"].forEach(ev=>$("#drawer").addEventListener(ev,()=>{$("#orderErr").textContent="";renderCart()}));
+$("#sendOrder").addEventListener("click",async e=>{
+  if($("#sendOrder").dataset.savedOrderId){delete $("#sendOrder").dataset.savedOrderId;return}
+  e.preventDefault();
+  if(!db){$("#orderErr").textContent="El inicio de sesión todavía no está conectado. Configura primero Supabase.";return}
+  if(!currentUser){$("#orderErr").textContent="Inicia sesión o crea una cuenta para guardar tu pedido.";openAccount();return}
+  const t=totals();
+  let err="";
+  if(!cart.length)err="Agrega al menos un producto.";
+  else if(!$("#oName").value.trim())err="Escribe tu nombre.";
+  else if(!$("#oPhone").value.trim())err="Escribe tu celular de contacto.";
+  else if(t.mode==="domicilio"&&!$("#oAddr").value.trim())err="Escribe la dirección de entrega.";
+  if(err){$("#orderErr").textContent=err;return}
+  const {error:profileError}=await db.rpc("save_my_profile",{
+    p_full_name:$("#oName").value.trim(),p_phone:$("#oPhone").value.trim(),
+    p_address:$("#oAddr").value.trim()
+  });
+  if(profileError){$("#orderErr").textContent="No se pudieron guardar tus datos: "+profileError.message;return}
+  const {data:createdId,error}=await db.rpc("place_order",{
+    p_customer_name:$("#oName").value.trim(),
+    p_phone:$("#oPhone").value.trim(),
+    p_address:t.mode==="domicilio"?$("#oAddr").value.trim():"",
+    p_delivery_mode:t.mode,
+    p_payment_method:$("#oPay").value,
+    p_note:$("#oNote").value.trim(),
+    p_items:cart.map(line=>({id:line.id,size_index:line.s<0?null:line.s,quantity:line.q}))
+  });
+  if(error){$("#orderErr").textContent="No se pudo guardar el pedido: "+error.message;return}
+  const {data:order,error:readError}=await db.from("orders").select("*").eq("id",createdId).single();
+  if(readError){$("#orderErr").textContent="El pedido se guardó, pero no se pudo cargar su resumen: "+readError.message;return}
+  const rows=order.items.map(item=>`• ${item.quantity} x ${item.name}${item.size_name?` (${item.size_name})`:""} - ${cop(item.line_total)}`).join("\n");
+  let message=`*Pedido #${order.order_number} - Don Pedro Pizzas*\n\n${rows}\n\nSubtotal: ${cop(order.subtotal)}\n`;
+  message+=order.delivery_mode==="domicilio"?`Domicilio: ${cop(order.delivery_fee)}\n`:"Recoge en el local\n";
+  message+=`*Total: ${cop(order.total)}*\n\nNombre: ${order.customer_name}\nCelular: ${order.phone}\n`;
+  if(order.address)message+=`Dirección: ${order.address}\n`;
+  message+=`Pago: ${order.payment_method}`;
+  if(order.note)message+=`\nNotas: ${order.note}`;
+  $("#sendOrder").href=waLink(message);
+  $("#sendOrder").dataset.savedOrderId=order.id;
+  $("#sendOrder").textContent="Continuar por WhatsApp";
+  cart=[];save();renderCart();
+  $("#sendOrder").href=waLink(message);
+  $("#sendOrder").dataset.savedOrderId=order.id;
+  $("#sendOrder").textContent="Continuar por WhatsApp";
+  $("#orderErr").textContent=`Pedido #${order.order_number} guardado. Pulsa de nuevo para enviarlo por WhatsApp.`;
+});
+
+/* Drawer */
+const drawer=$("#drawer"),veil=$("#veil");
+function openCart(){drawer.hidden=false;veil.hidden=false;renderCart();$("#closeCart").focus()}
+function closeCart(){drawer.hidden=true;veil.hidden=true;$("#openCart").focus()}
+$("#openCart").addEventListener("click",openCart);
+$("#closeCart").addEventListener("click",closeCart);
+veil.addEventListener("click",closeCart);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!drawer.hidden)closeCart()});
+
+/* Aviso */
+let tt;function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1800)}
+
+/* ===== Cuentas y pedidos guardados ===== */
+const accountDialog=$("#accountDialog");
+function setAuthMode(signUp){
+  isSignUp=signUp;
+  $("#authHeading").textContent=signUp?"Crear cuenta":"Iniciar sesión";
+  $("#authSubmit").textContent=signUp?"Crear cuenta":"Iniciar sesión";
+  $("#authModeToggle").textContent=signUp?"Ya tengo una cuenta":"Crear cuenta";
+  ["signupNameField","signupPhoneField","signupAddressField"].forEach(id=>$("#"+id).hidden=!signUp);
+  $("#authPassword").autocomplete=signUp?"new-password":"current-password";
+  $("#authNotice").textContent="";
+}
+function openAccount(){
+  if(currentUser){$("#authForm").hidden=true;$("#profilePanel").hidden=false}
+  else{$("#authForm").hidden=false;$("#profilePanel").hidden=true}
+  if(!accountDialog.open)accountDialog.showModal();
+  if(!db)$("#authNotice").textContent="La conexión con Supabase aún no está configurada.";
+}
+async function loadProfile(user){
+  const {data,error}=await db.from("profiles").select("id,email,full_name,phone,address,role").eq("id",user.id).single();
+  if(error){$("#profileNotice").textContent="No se pudieron cargar tus datos: "+error.message;return}
+  currentProfile=data;
+  $("#profileHeading").textContent=data.role==="admin"?"Cuenta de administrador":"Mis datos";
+  $("#ordersHeading").textContent=data.role==="admin"?"Pedidos recibidos":"Mis pedidos";
+  $("#accountEmail").textContent=user.email||"";
+  $("#profileName").value=data.full_name||"";
+  $("#profilePhone").value=data.phone||"";
+  $("#profileAddress").value=data.address||"";
+  $("#accountButton").textContent=data.role==="admin"?"Panel admin":"Mi cuenta";
+  $("#oName").value=data.full_name||"";
+  $("#oPhone").value=data.phone||"";
+  if(data.address)$("#oAddr").value=data.address;
+  await loadOrders();
+}
+async function loadOrders(){
+  const box=$("#accountOrders");
+  box.innerHTML='<p class="account-muted">Cargando pedidos...</p>';
+  const {data,error}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(100);
+  if(error){box.innerHTML=`<p class="notice">No se pudieron cargar los pedidos: ${escapeHTML(error.message)}</p>`;return}
+  if(!data.length){box.innerHTML='<p class="account-muted">Aún no tienes pedidos guardados.</p>';return}
+  box.innerHTML=data.map(order=>{
+    const items=order.items.map(item=>`${item.quantity} × ${item.name}${item.size_name?` (${item.size_name})`:""} — ${cop(item.line_total)}`).join("<br>");
+    const statusControl=currentProfile?.role==="admin"
+      ?`<label>Estado <select data-order-status="${escapeHTML(order.id)}">${Object.entries(ORDER_STATUSES).map(([key,label])=>`<option value="${key}" ${order.status===key?"selected":""}>${label}</option>`).join("")}</select></label>`
+      :`<b>${escapeHTML(ORDER_STATUSES[order.status]||order.status)}</b>`;
+    return `<article class="order-card"><header><b>Pedido #${escapeHTML(order.order_number)}</b>${statusControl}</header>
+      <small>${escapeHTML(new Date(order.created_at).toLocaleString("es-CO"))}</small>
+      <div>${items}</div>      <small>${escapeHTML(order.customer_name)} · ${escapeHTML(order.customer_email)} · ${escapeHTML(order.phone)}${order.address?` · ${escapeHTML(order.address)}`:""}</small>
+      <small>${order.delivery_mode==="domicilio"?"Domicilio":"Recoge en local"} · ${escapeHTML(order.payment_method)}</small>
+      <b>Total: ${cop(order.total)}</b>${order.note?`<small>Nota: ${escapeHTML(order.note)}</small>`:""}</article>`;
+  }).join("");
+}
+async function syncAuth(user){
+  currentUser=user;
+  currentProfile=null;
+  $("#accountButton").textContent=user?"Mi cuenta":"Iniciar sesión";
+  $("#authForm").hidden=!!user;
+  $("#profilePanel").hidden=!user;
+  if(user)await loadProfile(user);
+}
+$("#accountButton").addEventListener("click",openAccount);
+$("#closeAccount").addEventListener("click",()=>accountDialog.close());
+$("#authModeToggle").addEventListener("click",()=>setAuthMode(!isSignUp));
+$("#authForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!db){$("#authNotice").textContent="Configura la URL y la clave pública de Supabase para habilitar las cuentas.";return}
+  const email=$("#authEmail").value.trim(),password=$("#authPassword").value;
+  if(isSignUp&&(!$("#signupName").value.trim()||!$("#signupPhone").value.trim())){
+    $("#authNotice").textContent="Escribe tu nombre y celular para crear la cuenta.";return
+  }
+  $("#authSubmit").disabled=true;
+  let result;
+  if(isSignUp){
+    result=await db.auth.signUp({email,password,options:{data:{
+      full_name:$("#signupName").value.trim(),phone:$("#signupPhone").value.trim(),
+      address:$("#signupAddress").value.trim()
+    }}});
+  }else result=await db.auth.signInWithPassword({email,password});
+  $("#authSubmit").disabled=false;
+  if(result.error){$("#authNotice").textContent="No se pudo completar el acceso: "+result.error.message;return}
+  if(isSignUp&&!result.data.session){
+    $("#authNotice").textContent="Cuenta creada. Revisa tu correo para confirmar la dirección e iniciar sesión.";return
+  }
+  if(result.data.user){await syncAuth(result.data.user);$("#authNotice").textContent="";}
+});
+$("#profileForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!db||!currentUser)return;
+  const {error}=await db.rpc("save_my_profile",{
+    p_full_name:$("#profileName").value.trim(),p_phone:$("#profilePhone").value.trim(),
+    p_address:$("#profileAddress").value.trim()
+  });
+  if(error){$("#profileNotice").textContent="No se pudieron guardar tus datos: "+error.message;return}
+  await loadProfile(currentUser);
+  $("#profileNotice").textContent="Tus datos se guardaron correctamente.";
+});
+$("#passwordForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!db||!currentUser)return;
+  const password=$("#newPassword").value;
+  if(password.length<8){$("#passwordNotice").textContent="La contraseña debe tener al menos 8 caracteres.";return}
+  if(password!==$("#confirmPassword").value){$("#passwordNotice").textContent="Las contraseñas no coinciden.";return}
+  const {error}=await db.auth.updateUser({password});
+  if(error){$("#passwordNotice").textContent="No se pudo cambiar la contraseña: "+error.message;return}
+  $("#passwordForm").reset();
+  $("#passwordNotice").textContent="Contraseña guardada correctamente.";
+});
+$("#accountOrders").addEventListener("change",async e=>{
+  const select=e.target.closest("[data-order-status]");
+  if(!select||currentProfile?.role!=="admin")return;
+  const {error}=await db.rpc("set_order_status",{
+    p_order_id:select.dataset.orderStatus,p_status:select.value
+  });
+  if(error){$("#profileNotice").textContent="No se pudo actualizar el estado: "+error.message;return}
+  $("#profileNotice").textContent="Estado del pedido actualizado.";
+});
+$("#signOut").addEventListener("click",async()=>{
+  if(!db)return;
+  const {error}=await db.auth.signOut();
+  if(error){$("#profileNotice").textContent="No se pudo cerrar sesión: "+error.message;return}
+  $("#profileNotice").textContent="";
+  accountDialog.close();
+});
+if(db){
+  db.auth.onAuthStateChange((_event,session)=>{void syncAuth(session?.user||null)});
+  db.auth.getSession().then(({data,error})=>{
+    if(error){$("#authNotice").textContent="No se pudo recuperar la sesión: "+error.message;return}
+    return syncAuth(data.session?.user||null);
+  });
+}
+
+/* ===== Contenido del negocio ===== */
+const hello="Hola Don Pedro Pizzas, quiero hacer un pedido.";
+["#heroWa","#fabWa"].forEach(s=>$(s).href=waLink(hello));
+$("#fHours").textContent=CONFIG.hours;
+$("#cHours").textContent=CONFIG.hours;
+$("#fDelivery").textContent="Costo de "+cop(CONFIG.delivery)+" en tu zona";
+$("#cPhone").textContent=CONFIG.phoneDisplay;
+$("#cAddress").textContent=CONFIG.address;
+$("#fAddr").textContent=CONFIG.address+" · "+CONFIG.city+" · WhatsApp "+CONFIG.phoneDisplay;
+$("#mapLink").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CONFIG.address+", "+CONFIG.city);
+$("#copyPhone").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(CONFIG.phoneDisplay);toast("Número copiado")}
+  catch(_){const r=document.createRange();r.selectNodeContents($("#cPhone"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Selecciona y copia el número")}
+});
+function cfUpdate(){
+  const n=$("#cfName").value.trim(),m=$("#cfMsg").value.trim();
+  $("#cfSend").href=waLink((n?`Hola, soy ${n}. `:"Hola. ")+m);
+}
+$("#contactForm").addEventListener("input",()=>{$("#cfErr").textContent="";cfUpdate()});
+$("#contactForm").addEventListener("submit",e=>e.preventDefault());
+$("#cfSend").addEventListener("click",e=>{
+  if(!$("#cfMsg").value.trim()){e.preventDefault();$("#cfErr").textContent="Escribe tu mensaje antes de abrir WhatsApp."}
+});
+cfUpdate();
+
+renderTabs();renderGrid();renderCart();
+</script>
+
+</body></html>
